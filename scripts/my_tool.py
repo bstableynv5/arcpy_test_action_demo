@@ -15,3 +15,14 @@ def get_crs_name(epsg: int) -> str:
         raise ValueError("invalid EPSG code")
     sr = arcpy.SpatialReference(epsg)
     return sr.name
+
+
+def main():
+    epsg = arcpy.GetParameter(0)
+
+    name = get_crs_name(epsg)
+    arcpy.AddMessage(f"The name is: {name}.")
+
+
+if __name__ == "__main__":
+    main()
