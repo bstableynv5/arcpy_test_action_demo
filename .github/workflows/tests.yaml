@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '**.py'
+
+jobs:
+  run-tests:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+
+      # Something **like** this that can set up an environment
+      # in which arcpy-using code can run unit tests.
+      # Should also allow additional packages to be installed
+      # with conda or pip (sometimes you need other things).
+      - name: "Set arcpy env ${{ matrix.python-version}}"
+        uses: esri/setup-arcpy-action@v1
+        with:
+          python-version: ${{ matrix.python-version}}
+
+      - name: Run pytest
+        run: pytest
